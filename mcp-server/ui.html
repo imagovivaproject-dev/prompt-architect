@@ -131,7 +131,7 @@
       <span class="badge-dot"></span>
       <div>
         <h1>Prompt Architect</h1>
-        <div class="sub">v2.5 · 3 Assi · 24 Moduli</div>
+        <div class="sub">v3.0 · 3 Assi · 34 Moduli</div>
       </div>
     </div>
     <span class="mode-pill" id="modeBadge">GLOBAL</span>
@@ -181,6 +181,7 @@
     <div class="actions">
       <button class="btn primary" onclick="launchInterview(false)">🚀 Avvia Intervista Guidata</button>
       <button class="btn amber" onclick="launchInterview(true)">🎨 Avvia + Prototipo Grafico Live</button>
+      <button class="btn" onclick="launchMarketPlan()">📈 Analisi Mercato &amp; Piano CEO</button>
       <button class="btn" onclick="toggleAuditBox()">🔍 Audit Prompt Esistente</button>
     </div>
 
@@ -260,9 +261,9 @@
   <div class="toast" id="toast"></div>
 
 <script>
-const PLATFORMS = ['web-app','mobile-app','desktop-app','saas','cli','api-backend','browser-extension','ai-agent'];
-const DOMAINS = ['audio-app','midi-app','media-creative','ecommerce-marketplace','fintech-finance','healthtech-wellness','social-messaging','edtech-learning','booking-services','game-interactive','enterprise-productivity','data-automation','iot-hardware'];
-const ADDONS = ['ui-design-addon','monetization-growth-addon','security-compliance-addon'];
+const PLATFORMS = ['web-app','mobile-app','desktop-app','saas','cli','api-backend','browser-extension','ai-agent','mcp-plugin','embedded-wearable'];
+const DOMAINS = ['audio-app','midi-app','media-creative','ecommerce-marketplace','fintech-finance','healthtech-wellness','social-messaging','edtech-learning','booking-services','game-interactive','enterprise-productivity','data-automation','iot-hardware','real-estate-logistics','legal-gov-hr','web3-crypto'];
+const ADDONS = ['ui-design-addon','monetization-growth-addon','security-compliance-addon','testing-qa-addon','i18n-accessibility-addon','devops-deploy-addon','market-gtm-addon','ceo-economics-retention-addon'];
 const PROVIDERS = ['universal','gemini','anthropic','openai'];
 
 const selPlatforms = new Set(['web-app']);
@@ -349,6 +350,13 @@ window.launchInterview = (withProto) => {
   msg += `.\nModuli 3-Assi selezionati: ${mods.join(' + ')}.\nProvider target: ${selProvider}.`;
   if (withProto) msg += `\nIncludi nella fase grafica anche un prototipo interattivo HTML/SVG con 3 palette cliccabili (custom-ui-designer).`;
   sendOrCopy(msg);
+};
+
+window.launchMarketPlan = () => {
+  const idea = document.getElementById('ideaInput').value.trim();
+  const mods = [...selPlatforms, ...selDomains];
+  const subject = idea || (mods.length ? `un'app (${mods.join(' + ')})` : 'una nuova app commerciale');
+  sendOrCopy(`Usa il subagent market-strategist con ricerca web live per analizzare ${subject}: confronta le app già esistenti, indica 🔴 settori saturi, 🟡 margini di miglioramento, 🟢 nicchie vergini, Unit Economics, Piano Commerciale/Marketing/Vendita e CEO Go/No-Go Verdict.`);
 };
 
 window.toggleAuditBox = () => {

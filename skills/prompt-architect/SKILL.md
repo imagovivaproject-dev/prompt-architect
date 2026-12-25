@@ -31,15 +31,22 @@ Always communicate in the **same language as the user** (e.g., Italian if the us
    python3 ~/.gemini/config/plugins/prompt-architect/skills/prompt-architect/scripts/prompt_store.py list
    ```
 2. If the user already has a draft prompt to audit, invoke the `prompt-auditor` subagent or run the 3-tier audit directly.
-3. Otherwise, classify the app along the **3 Axes** and read the matching checklist files (base path: `skills/prompt-architect/`):
-   - **Axis 1 — Platform (`templates/`)** *(pick 1+)*:
-     - `web-app.md`, `mobile-app.md`, `desktop-app.md`, `saas.md`, `cli.md`, `api-backend.md`, `browser-extension.md`, `ai-agent.md`
-   - **Axis 2 — Commercial Domain (`domains/`)** *(pick 0–2+ as relevant)*:
-     - `audio-app.md`, `midi-app.md`, `media-creative.md`, `ecommerce-marketplace.md`, `fintech-finance.md`, `healthtech-wellness.md`, `social-messaging.md`, `edtech-learning.md`, `booking-services.md`, `game-interactive.md`, `enterprise-productivity.md`, `data-automation.md`, `iot-hardware.md`
-   - **Axis 3 — Cross-Cutting Add-ons (`addons/`)** *(auto-include when relevant)*:
-     - `ui-design-addon.md` (for any app with a visual UI)
-     - `monetization-growth-addon.md` (for any commercial / paid / public-growth app)
-     - `security-compliance-addon.md` (for any multi-user, auth, or sensitive-data app)
+3. Otherwise, classify the app along the **3 Axes (34 modules)** and read the matching checklist files (base path: `skills/prompt-architect/`):
+   - **Axis 1 — Platform (`templates/`, 10 modules)** *(pick 1+)*:
+     - `web-app.md`, `mobile-app.md`, `desktop-app.md`, `saas.md`, `cli.md`, `api-backend.md`, `browser-extension.md`, `ai-agent.md`, `mcp-plugin.md`, `embedded-wearable.md`
+   - **Axis 2 — Commercial Domain (`domains/`, 16 modules)** *(pick 0–2+ as relevant)*:
+     - `audio-app.md`, `midi-app.md`, `media-creative.md`, `ecommerce-marketplace.md`, `fintech-finance.md`, `healthtech-wellness.md`, `social-messaging.md`, `edtech-learning.md`, `booking-services.md`, `game-interactive.md`, `enterprise-productivity.md`, `data-automation.md`, `iot-hardware.md`, `real-estate-logistics.md`, `legal-gov-hr.md`, `web3-crypto.md`
+   - **Axis 3 — Cross-Cutting Add-ons (`addons/`, 8 modules)** *(auto-include when relevant)*:
+     - `ui-design-addon.md` (7-level graphic design for any app with UI)
+     - `monetization-growth-addon.md` (pricing, paywall, funnel)
+     - `security-compliance-addon.md` (GDPR, RBAC, OWASP, secrets)
+     - `testing-qa-addon.md` (unit/E2E, CI/CD, staging, rollback)
+     - `i18n-accessibility-addon.md` (multilingual, l10n, WCAG AA/AAA)
+     - `devops-deploy-addon.md` (hosting, Sentry/monitoring, LCP, backups)
+     - `market-gtm-addon.md` (competitor analysis, saturated/improvement/virgin niches, marketing & sales plan)
+     - `ceo-economics-retention-addon.md` (unit economics, API costs, retention/support, moat, executive Go/No-Go)
+
+   If the user asks for market/competitor analysis, saturated vs virgin niches, or a commercial/marketing/CEO plan, invoke the **`market-strategist`** subagent (which uses `search_web` for live data) before finalizing the prompt.
 
    Merge the loaded checklists mentally into a single deduplicated list of 🔴/🟡/🟢 items. Tell the user in 1 line which modules were loaded (e.g. `web-app + midi-app + audio-app + ui-design-addon`).
 

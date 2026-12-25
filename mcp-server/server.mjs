@@ -216,7 +216,7 @@ async function handleRequest(req) {
       result: {
         protocolVersion: params?.protocolVersion || "2024-11-05",
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: "prompt-architect-studio", version: "2.5.0" },
+        serverInfo: { name: "prompt-architect-studio", version: "3.0.0" },
       },
     });
   }
