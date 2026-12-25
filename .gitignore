@@ -1,0 +1,17 @@
+.DS_Store
+*.tmp
+*.bak
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+license.json
+active_session.json
+
+# Aggiunti automaticamente da push-to-github (common)
+!.env.example
+Thumbs.db
+*.log
+*.local
+.push-to-github

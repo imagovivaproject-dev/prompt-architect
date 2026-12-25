@@ -1,0 +1,13 @@
+{
+  "name": "prompt-architect",
+  "displayName": "Prompt Architect",
+  "version": "2.5.0",
+  "author": "Franca Roscilli — Imagoviva",
+  "description": "Guided prompt engineering & pro graphic design agent (3-Axis Commercial Architecture) for Antigravity: interviews you before coding across 24 composable platform, domain (Audio, MIDI, Fintech, HealthTech, E-commerce, Social, EdTech, Booking, Gaming, Enterprise, Data, IoT), and 7-level UI/Design/Monetization modules, orchestrates real graphic tools (custom-ui-designer, Figma MCP, image-generator, generative_ui), continuously audits missing essentials, edge cases, and optional enrichments, then outputs multi-provider prompts with local history.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Aiutami a progettare il prompt completo per una nuova app",
+    "Fai l'audit di un prompt esistente: dimmi cosa manca e cosa può arricchirlo",
+    "Mostrami lo storico dei miei prompt salvati o i template disponibili"
+  ]
+}
