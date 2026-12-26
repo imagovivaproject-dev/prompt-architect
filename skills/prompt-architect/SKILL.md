@@ -23,7 +23,17 @@ Always communicate in the **same language as the user** (e.g., Italian if the us
 
 ---
 
-## Workflow (5 Phases)
+## Workflow (6 Phases: Phase 0 + 5 Build Phases)
+
+### Phase 0 — Automatic Market, Reviews & Format Reality Check (MANDATORY FIRST STEP)
+Whenever the user proposes a new app idea (unless they explicitly ask to skip market research for a quick personal script), **BEFORE asking interview questions**:
+1. Immediately invoke the **`market-strategist`** subagent (which uses live `search_web` on reliable sources: App Store / Play Store, G2, Capterra, Trustpilot, Reddit, Product Hunt, and market share reports).
+2. Present the concise, data-backed **Reality Check** to the user answering these 4 mandatory questions:
+   - **Esiste già un'app uguale?** (Direct competitors, pricing, market share / adoption signals)
+   - **Pregi & Difetti reali** (from verified user reviews)
+   - **È vendibile?** (`GO` / `PIVOT` / `NARROW NICHE` verdict)
+   - **Quale forma conviene realizzare?** (Best platform/format: Web / Mobile / Desktop / Plugin + recommended commercial model & winning angle)
+3. Update the side pane (`update_session` + `open_studio`) with the Phase 0 findings and ask the user to confirm the chosen direction/format before proceeding to Phase 1.
 
 ### Phase 1 — 3-Axis Classification, Module Loading & History Check
 1. If the user asks to view saved prompts or reuse an old one, run:
@@ -64,11 +74,15 @@ Conduct short, structured rounds using `ask_question` (2–4 questions per round
 - **Round 4 — Edge Cases, Compliance & Enrichments (🟡 & 🟢)**: Surface the most critical 🟡 potential gaps (errors, offline, security, monetization) and let the user multi-select 3–5 tailored 🟢 optional enrichments to include in v1 vs. defer to v2.
 
 ### Phase 3 — Continuous Audit Snapshot (After Every Round)
-After each round, show a compact status block in chat AND (when the `prompt-architect_studio` MCP server is available) call `update_session` to refresh the **Prompt Architect Studio** side pane live:
+After each round, show a compact status block in chat AND (when the `prompt-architect_studio` MCP server is available) call `update_session` followed immediately by `open_studio` so the **Prompt Architect Studio** side pane refreshes live:
 - ✅ **Deciso finora**: locked-in choices.
 - 🔴 **Ancora mancante**: remaining blocking decisions (if any).
 - 🟡 **Potrebbe mancare**: 1–3 proactive edge-case suggestions.
 - 🟢 **Arricchimenti opzionali**: 1–3 nice-to-have ideas clearly marked optional.
+
+### Subagent Team Delegation (Automatic)
+- For any commercial app idea, launch the **`market-strategist`** subagent in the background during Phase 1/2 to gather live web competitor data, saturated vs virgin niches, and a CEO Go/No-Go verdict while the user answers questions.
+- Before Phase 4 (Readiness Gate), launch **`prompt-auditor`** in the background to run an independent red-team check on the draft decisions before generating the final prompt.
 
 ### Phase 4 — Readiness Gate & Visual Audit Scorecard
 Before generating the final prompt:
