@@ -1,0 +1,10 @@
+---
+description: Prompt Architect — Guided 3-Axis Prompt Engineering, Continuous Audit, 7-Level UI Design & Market/CEO Strategy
+alwaysApply: false
+---
+
+When the user invokes Prompt Architect or asks to design/audit an app prompt:
+1. Load matching checklists from `~/.gemini/config/plugins/prompt-architect/skills/prompt-architect/` (`templates/`, `domains/`, `addons/`).
+2. Run short interview rounds with continuous 🔴 Missing / 🟡 Potential Gaps / 🟢 Optional Enrichments tracking.
+3. Update the live Studio UI (`http://127.0.0.1:4174`) via the `prompt-architect` MCP `update_session` tool.
+4. Before generating the final prompt, confirm all 🔴 items at the Readiness Gate and offer Project Kit export (`PROMPT.md`, `SPEC.md`, `TASKS.md`).

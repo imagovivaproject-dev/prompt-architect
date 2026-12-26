@@ -4,6 +4,7 @@
  * Provides an interactive side-pane & sidebar UI (aux_pane + global entrypoints).
  */
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
@@ -216,7 +217,7 @@ async function handleRequest(req) {
       result: {
         protocolVersion: params?.protocolVersion || "2024-11-05",
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: "prompt-architect-studio", version: "3.0.0" },
+        serverInfo: { name: "prompt-architect-studio", version: "3.1.0" },
       },
     });
   }
@@ -367,3 +368,22 @@ rl.on("line", (line) => {
     process.stderr.write(`Parse error: ${err.message}\n`);
   }
 });
+
+// Optional local Web UI server for Claude Desktop, Claude Code, Cursor, OpenCode, VS Code, Windsurf
+const webPortArg = process.argv.find((a) => a.startsWith("--web-port="));
+if (webPortArg) {
+  const port = Number(webPortArg.slice("--web-port=".length));
+  if (Number.isInteger(port) && port > 0 && port < 65536) {
+    const server = http.createServer((req, res) => {
+      if (req.url === "/api/state") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ session: readSession(), history: readHistory(), license: readLicense() }));
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(fs.readFileSync(UI_PATH, "utf8"));
+    });
+    server.on("error", (err) => process.stderr.write(`Web UI port ${port} unavailable: ${err.message}\n`));
+    server.listen(port, "127.0.0.1");
+  }
+}

@@ -4,7 +4,9 @@
 
 **Design complete, ambiguity-free app prompts before writing a single line of code.**
 
-**Prompt Architect** is a native **Google Antigravity** plugin with an interactive **Side-Pane Builder UI** and a **3-Axis Composable Architecture (24 modules)**. It interviews you in short guided rounds, continuously audits what is 🔴 **Missing / Critical**, 🟡 **Potentially Forgotten (Edge Cases & Compliance)**, and 🟢 **Optional Enrichments**, orchestrates real graphic tools (`custom-ui-designer`, Figma MCP, `image-generator`), and outputs multi-provider prompts (**Gemini, Claude XML, OpenAI, Universal**) with local history and `PROMPT.md` / `SPEC.md` export.
+![Prompt Architect Studio preview](docs/preview.svg)
+
+**Prompt Architect** works across **Google Antigravity, Claude Desktop / Code, Cursor, OpenCode, VS Code, Windsurf, and Gemini CLI** with a **3-Axis Composable Architecture (34 modules)**, **5 Quick 1-Click Presets**, **Existing Workspace Analysis**, **Market & CEO Strategist**, **7-Level Pro Graphic Design**, and **Project Kit export (`PROMPT.md` + `SPEC.md` + `TASKS.md`)**.
 
 ---
 
@@ -32,8 +34,12 @@ curl -fsSL https://raw.githubusercontent.com/imagovivaproject-dev/prompt-archite
 ```
 The installer downloads Prompt Architect to `~/.gemini/config/plugins/prompt-architect/` and prompts for your Beta Key (`IMV-...`).
 
-### Step 3 — Open in Antigravity
-Restart Antigravity (`Cmd + Q`), open any project, click **`+`** in the right side pane, and select **Prompt Architect**.
+### Step 3 — Open in your AI Client
+- **Google Antigravity**: Restart (`Cmd + Q`), open any project, click **`+`** in the right side pane → **Prompt Architect**.
+- **Claude Desktop / Claude Code**: Auto-configured by `install.sh` (or use [`integrations/claude/`](integrations/claude/)). Open `http://127.0.0.1:4174` for the interactive Studio UI.
+- **Cursor**: Auto-configured by `install.sh` (or copy [`integrations/cursor/mcp.json`](integrations/cursor/mcp.json) & [`prompt-architect.mdc`](integrations/cursor/prompt-architect.mdc)).
+- **OpenCode**: Auto-configured by `install.sh` (or use [`integrations/opencode/opencode.json`](integrations/opencode/opencode.json)).
+- **VS Code / Windsurf / Gemini CLI**: Use [`integrations/vscode/mcp.json`](integrations/vscode/mcp.json) or [`integrations/generic/`](integrations/generic/).
 
 ---
 

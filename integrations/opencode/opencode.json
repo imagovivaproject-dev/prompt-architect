@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "prompt-architect": {
+      "type": "local",
+      "command": [
+        "node",
+        "/Users/YOUR_USER/.gemini/config/plugins/prompt-architect/mcp-server/server.mjs",
+        "--web-port=4174"
+      ],
+      "enabled": true
+    }
+  }
+}

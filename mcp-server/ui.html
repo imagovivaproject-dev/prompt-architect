@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,18 +27,23 @@
   }
   .header {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     margin-bottom: 10px;
   }
   .title-wrap { display: flex; align-items: center; gap: 8px; }
   .badge-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
   h1 { margin: 0; font-size: 15px; font-weight: 700; }
   .sub { font-size: 11px; color: var(--muted); }
+  .hdr-right { display: flex; align-items: center; gap: 6px; }
   .mode-pill {
     font-family: var(--mono); font-size: 10px; padding: 3px 7px; border-radius: 999px;
     background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
   }
   .mode-pill.live { border-color: var(--green); color: var(--green); }
+  .lang-btn {
+    font-family: var(--mono); font-size: 10px; padding: 3px 7px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--accent); cursor: pointer;
+  }
   .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
   .tab {
     padding: 7px 4px; border-radius: 8px; border: 1px solid var(--border);
@@ -63,7 +68,16 @@
   }
   input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
   textarea { min-height: 76px; resize: vertical; margin-top: 6px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 6px; }
+  .preset-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 8px; border-radius: 8px; font-size: 11px; font-weight: 600;
+    cursor: pointer; text-align: left; transition: .12s;
+  }
+  .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--accent); list-style: none; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .pill {
     font-family: var(--mono); font-size: 11px; padding: 4px 8px;
     border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
@@ -131,90 +145,102 @@
       <span class="badge-dot"></span>
       <div>
         <h1>Prompt Architect</h1>
-        <div class="sub">v3.0 · 3 Assi · 34 Moduli</div>
+        <div class="sub">v3.1 · 3 Axes · 34 Modules</div>
       </div>
     </div>
-    <span class="mode-pill" id="modeBadge">GLOBAL</span>
+    <div class="hdr-right">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">IT/EN</button>
+      <span class="mode-pill" id="modeBadge">GLOBAL</span>
+    </div>
   </div>
 
   <div class="card" id="licenseBanner" style="display:none; border-color: var(--primary);">
-    <div class="card-title"><span style="color:var(--primary)">🔑 Attivazione Free Beta Key (Imagoviva)</span></div>
+    <div class="card-title"><span style="color:var(--primary)" data-i18n="licTitle">🔑 Free Beta Key Activation (Imagoviva)</span></div>
     <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-      Ottieni la tua Beta Key gratuita su <a href="https://postits.imagoviva.dev" target="_blank" rel="noopener" style="color:var(--accent)">postits.imagoviva.dev</a> e inseriscila qui sotto:
+      <span data-i18n="licDesc">Get your free Beta Key at</span> <a href="https://postits.imagoviva.dev" target="_blank" rel="noopener" style="color:var(--accent)">postits.imagoviva.dev</a>:
     </div>
     <div style="display:flex; gap:6px;">
       <input type="text" id="licenseKeyInput" placeholder="IMV-XXXX-XXXX-XXXX" />
-      <button class="btn primary" onclick="activateLicense()">Attiva</button>
+      <button class="btn primary" onclick="activateLicense()" data-i18n="activate">Activate</button>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('builder', this)">✨ Crea</button>
-    <button class="tab" onclick="switchTab('studio', this)">📊 Audit</button>
-    <button class="tab" onclick="switchTab('history', this)">📚 Storico (<span id="histCount">0</span>)</button>
+    <button class="tab active" onclick="switchTab('builder', this)" data-i18n="tabCreate">✨ Create</button>
+    <button class="tab" onclick="switchTab('studio', this)" data-i18n="tabAudit">📊 Audit</button>
+    <button class="tab" onclick="switchTab('history', this)"><span data-i18n="tabHist">📚 History</span> (<span id="histCount">0</span>)</button>
     <button class="tab" onclick="switchTab('info', this)">ℹ️ Info</button>
   </div>
 
   <!-- TAB 1: BUILDER -->
   <div id="tab-builder" class="panel active">
     <div class="card">
-      <div class="card-title"><span>Idea / Nome App (opzionale)</span></div>
-      <input type="text" id="ideaInput" placeholder="Es. Synth Web MIDI con sequencer 16 step..." />
+      <div class="card-title"><span data-i18n="ideaLabel">App Idea / Name (optional)</span></div>
+      <input type="text" id="ideaInput" placeholder="e.g. Web MIDI Synth with 16-step sequencer..." />
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Asse 1 — Piattaforma (1+)</span></div>
-      <div class="pills" id="pPills"></div>
+      <div class="card-title"><span data-i18n="presetsTitle">⚡ Quick 1-Click Presets</span></div>
+      <div class="presets">
+        <button class="preset-btn" onclick="applyPreset('saas')">💼 SaaS MVP</button>
+        <button class="preset-btn" onclick="applyPreset('mobile')">📱 Mobile App</button>
+        <button class="preset-btn" onclick="applyPreset('audio')">🎹 Audio / MIDI</button>
+        <button class="preset-btn" onclick="applyPreset('agent')">🤖 AI Agent / MCP</button>
+        <button class="preset-btn" onclick="applyPreset('ecom')">🛒 E-commerce</button>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>Asse 2 — Macro-Area Commerciale</span></div>
-      <div class="pills" id="dPills"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>Asse 3 — Add-on &amp; Provider</span></div>
-      <div class="pills" id="aPills" style="margin-bottom:8px"></div>
-      <div class="pills" id="provPills"></div>
-    </div>
+    <details>
+      <summary data-i18n="advSummary">⚙️ Customize 3 Axes (34 Modules &amp; Provider) ▾</summary>
+      <div style="margin-top:10px">
+        <div class="card-title"><span>Axis 1 — Platform (10)</span></div>
+        <div class="pills" id="pPills"></div>
+        <div class="card-title" style="margin-top:10px"><span>Axis 2 — Commercial Domain (16)</span></div>
+        <div class="pills" id="dPills"></div>
+        <div class="card-title" style="margin-top:10px"><span>Axis 3 — Add-ons (8) &amp; Provider</span></div>
+        <div class="pills" id="aPills"></div>
+        <div class="pills" id="provPills" style="margin-top:6px"></div>
+      </div>
+    </details>
 
     <div class="actions">
-      <button class="btn primary" onclick="launchInterview(false)">🚀 Avvia Intervista Guidata</button>
-      <button class="btn amber" onclick="launchInterview(true)">🎨 Avvia + Prototipo Grafico Live</button>
-      <button class="btn" onclick="launchMarketPlan()">📈 Analisi Mercato &amp; Piano CEO</button>
-      <button class="btn" onclick="toggleAuditBox()">🔍 Audit Prompt Esistente</button>
+      <button class="btn primary" onclick="launchInterview(false)" data-i18n="btnInterview">🚀 Start Guided Interview</button>
+      <button class="btn amber" onclick="launchInterview(true)" data-i18n="btnProto">🎨 Start + Live Graphic Prototype</button>
+      <button class="btn" onclick="launchExistingProject()" data-i18n="btnExisting">📂 Analyze Current Workspace (New Feature)</button>
+      <button class="btn" onclick="launchMarketPlan()" data-i18n="btnMarket">📈 Market Analysis &amp; CEO Plan</button>
+      <button class="btn" onclick="toggleAuditBox()" data-i18n="btnAudit">🔍 Audit Existing Prompt</button>
     </div>
 
     <div class="card" id="auditBox" style="display:none; margin-top:10px">
-      <div class="card-title"><span>Incolla la bozza da verificare</span></div>
-      <textarea id="auditInput" placeholder="Incolla qui il tuo prompt o specifica..."></textarea>
-      <button class="btn primary" style="width:100%; margin-top:8px" onclick="launchAudit()">Avvia Audit 🔴/🟡/🟢 in Chat</button>
+      <div class="card-title"><span data-i18n="pasteDraft">Paste draft prompt to audit</span></div>
+      <textarea id="auditInput" placeholder="Paste your prompt or spec here..."></textarea>
+      <button class="btn primary" style="width:100%; margin-top:8px" onclick="launchAudit()" data-i18n="runAudit">Run 🔴/🟡/🟢 Audit</button>
     </div>
   </div>
 
   <!-- TAB 2: AUDIT STUDIO -->
   <div id="tab-studio" class="panel">
     <div class="card">
-      <div class="card-title"><span id="projTitle">Nessuna sessione attiva</span><span>SCORE</span></div>
+      <div class="card-title"><span id="projTitle">No active session</span><span>SCORE</span></div>
       <div class="score-row">
         <div class="score-num" id="scoreVal">0%</div>
         <div class="bar-bg"><div class="bar-fill" id="scoreBar" style="width:0%"></div></div>
       </div>
-      <div class="pills" id="modPills" style="margin-top:8px"></div>
+      <div class="pills" id="modPills"></div>
       <div class="swatch-row" id="paletteRow"></div>
     </div>
 
     <div class="card">
-      <div class="tier"><div class="tier-h">🔴 Mancante / Critico</div><div id="listMissing" class="empty">Avvia una sessione da "✨ Crea".</div></div>
-      <div class="tier"><div class="tier-h">🟡 Potrebbe mancare</div><div id="listGaps" class="empty">—</div></div>
-      <div class="tier"><div class="tier-h">🟢 Arricchimenti opzionali</div><div id="listEnrich" class="empty">—</div></div>
-      <div class="tier" style="margin-bottom:0"><div class="tier-h">✅ Deciso finora</div><div id="listDecided" class="empty">—</div></div>
+      <div class="tier"><div class="tier-h">🔴 Missing / Critical</div><div id="listMissing" class="empty">—</div></div>
+      <div class="tier"><div class="tier-h">🟡 Potential Gaps</div><div id="listGaps" class="empty">—</div></div>
+      <div class="tier"><div class="tier-h">🟢 Optional Enrichments</div><div id="listEnrich" class="empty">—</div></div>
+      <div class="tier" style="margin-bottom:0"><div class="tier-h">✅ Decided</div><div id="listDecided" class="empty">—</div></div>
     </div>
 
     <div class="card" id="promptCard" style="display:none">
       <div class="card-title">
-        <span>PROMPT FINALE</span>
-        <button class="btn sm" onclick="copyText(currentPrompt)">Copia</button>
+        <span>FINAL PROMPT</span>
+        <button class="btn sm" onclick="copyText(currentPrompt)">Copy</button>
       </div>
       <pre id="promptPreview"></pre>
     </div>
@@ -222,38 +248,26 @@
 
   <!-- TAB 3: HISTORY -->
   <div id="tab-history" class="panel">
-    <div id="historyList" class="empty">Nessun prompt salvato nello storico.</div>
+    <div id="historyList" class="empty">No saved prompts yet.</div>
   </div>
 
   <!-- TAB 4: INFO / GUIDE -->
   <div id="tab-info" class="panel">
     <div class="card">
-      <div class="card-title"><span>1. Come aprirlo nei Progetti vs Globale</span></div>
-      <div class="info-step"><strong>Nel Progetto (consigliato):</strong> apri una chat nel tuo progetto, clicca <code>+</code> nel pannello laterale destro e seleziona <strong>Prompt Architect</strong>. I tasti inviano i comandi <em>direttamente nella chat attiva</em> (badge verde <code>IN CHAT</code>).</div>
-      <div class="info-step" style="margin-bottom:0"><strong>Dalla Sidebar Globale:</strong> se non c'è una chat attiva (badge <code>GLOBAL</code>), cliccare i tasti copia automaticamente il comando pronto da incollare in qualsiasi conversazione.</div>
+      <div class="card-title"><span data-i18n="info1Title">1. Project Side Pane vs Global / Web UI</span></div>
+      <div class="info-step" data-i18n="info1A"><strong>In Antigravity Project:</strong> click <code>+</code> in the right side pane → <strong>Prompt Architect</strong>. Buttons send commands directly to chat (<code>IN CHAT</code>).</div>
+      <div class="info-step" style="margin-bottom:0" data-i18n="info1B"><strong>Claude / Cursor / OpenCode / VS Code:</strong> buttons copy ready commands to your clipboard, and the live Studio runs at <code>http://127.0.0.1:4174</code>.</div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>2. Come attivare le varie parti</span></div>
-      <div class="info-step"><strong>✨ Crea Prompt (3 Assi):</strong> seleziona Piattaforma + Dominio + Add-on + Provider e premi <em>Avvia Intervista Guidata</em>. L'agente fonde le checklist ed evita domande duplicate.</div>
-      <div class="info-step"><strong>🎨 Progettazione Grafica Pro:</strong> premi <em>Avvia + Prototipo Grafico Live</em> per attivare i 7 livelli grafici, 3 moodboard HEX/font e gli strumenti reali (<code>custom-ui-designer</code>, <code>Figma MCP</code>, <code>image-generator</code>).</div>
-      <div class="info-step"><strong>🔍 Audit Prompt Esistente:</strong> usa il tasto in <em>Crea</em> (o chiedi in chat di usare <code>prompt-auditor</code>) per avere voto <code>0–100</code> e lista 🔴/🟡/🟢.</div>
-      <div class="info-step" style="margin-bottom:0"><strong>📚 Storico &amp; Export:</strong> ogni prompt finale è salvato in locale. Dalla tab <em>Storico</em> puoi copiarlo o cliccare <em>Riusa in Chat</em>, oppure chiedere in chat di esportare <code>PROMPT.md</code> e <code>SPEC.md</code>.</div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>3. Comandi Rapidi (1-Click)</span></div>
+      <div class="card-title"><span data-i18n="info2Title">2. Quick 1-Click Commands</span></div>
       <div class="cmd-row">
-        <span>Usa Prompt Architect per progettare una nuova app</span>
-        <button class="btn sm" onclick="sendOrCopy('Usa Prompt Architect per progettare una nuova app')">Usa</button>
+        <span>Export Project Kit (PROMPT.md + SPEC.md + TASKS.md)</span>
+        <button class="btn sm" onclick="sendOrCopy('Esporta il Project Kit completo (PROMPT.md, SPEC.md, TASKS.md) nel workspace corrente.')">Use</button>
       </div>
       <div class="cmd-row">
-        <span>Mostrami lo storico dei miei prompt salvati</span>
-        <button class="btn sm" onclick="sendOrCopy('Mostrami lo storico dei miei prompt salvati')">Usa</button>
-      </div>
-      <div class="cmd-row">
-        <span>Esporta l\'ultimo prompt come PROMPT.md nel workspace</span>
-        <button class="btn sm" onclick="sendOrCopy('Esporta l\'ultimo prompt salvato nello storico come PROMPT.md in questo workspace')">Usa</button>
+        <span>Show saved prompt history</span>
+        <button class="btn sm" onclick="sendOrCopy('Mostrami lo storico dei miei prompt salvati')">Use</button>
       </div>
     </div>
   </div>
@@ -261,6 +275,64 @@
   <div class="toast" id="toast"></div>
 
 <script>
+const I18N = {
+  it: {
+    licTitle: '🔑 Attivazione Free Beta Key (Imagoviva)',
+    licDesc: 'Ottieni la tua Beta Key gratuita su',
+    activate: 'Attiva',
+    tabCreate: '✨ Crea',
+    tabAudit: '📊 Audit',
+    tabHist: '📚 Storico',
+    ideaLabel: 'Idea / Nome App (opzionale)',
+    presetsTitle: '⚡ Preset Rapidi 1-Click',
+    advSummary: '⚙️ Personalizza 3 Assi (34 Moduli & Provider) ▾',
+    btnInterview: '🚀 Avvia Intervista Guidata',
+    btnProto: '🎨 Avvia + Prototipo Grafico Live',
+    btnExisting: '📂 Analizza Progetto Corrente (Nuova Feature)',
+    btnMarket: '📈 Analisi Mercato & Piano CEO',
+    btnAudit: '🔍 Audit Prompt Esistente',
+    pasteDraft: 'Incolla la bozza da verificare',
+    runAudit: 'Avvia Audit 🔴/🟡/🟢 in Chat',
+    info1Title: '1. Pannello Progetto vs Globale / Web UI',
+    info1A: '<strong>In Antigravity:</strong> clicca <code>+</code> nel pannello laterale destro → <strong>Prompt Architect</strong>. I tasti inviano subito in chat (<code>IN CHAT</code>).',
+    info1B: '<strong>Claude / Cursor / OpenCode / VS Code:</strong> i tasti copiano il comando pronto negli appunti, e la dashboard live gira su <code>http://127.0.0.1:4174</code>.',
+    info2Title: '2. Comandi Rapidi (1-Click)'
+  },
+  en: {
+    licTitle: '🔑 Free Beta Key Activation (Imagoviva)',
+    licDesc: 'Get your free Beta Key at',
+    activate: 'Activate',
+    tabCreate: '✨ Create',
+    tabAudit: '📊 Audit',
+    tabHist: '📚 History',
+    ideaLabel: 'App Idea / Name (optional)',
+    presetsTitle: '⚡ Quick 1-Click Presets',
+    advSummary: '⚙️ Customize 3 Axes (34 Modules & Provider) ▾',
+    btnInterview: '🚀 Start Guided Interview',
+    btnProto: '🎨 Start + Live Graphic Prototype',
+    btnExisting: '📂 Analyze Current Workspace (New Feature)',
+    btnMarket: '📈 Market Analysis & CEO Plan',
+    btnAudit: '🔍 Audit Existing Prompt',
+    pasteDraft: 'Paste draft prompt to audit',
+    runAudit: 'Run 🔴/🟡/🟢 Audit',
+    info1Title: '1. Project Side Pane vs Global / Web UI',
+    info1A: '<strong>In Antigravity Project:</strong> click <code>+</code> in the right side pane → <strong>Prompt Architect</strong>. Buttons send commands directly to chat (<code>IN CHAT</code>).',
+    info1B: '<strong>Claude / Cursor / OpenCode / VS Code:</strong> buttons copy ready commands to your clipboard, and the live Studio runs at <code>http://127.0.0.1:4174</code>.',
+    info2Title: '2. Quick 1-Click Commands'
+  }
+};
+
+let lang = (navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en';
+function applyLang() {
+  document.getElementById('langBtn').textContent = lang.toUpperCase();
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+  });
+}
+window.toggleLang = () => { lang = lang === 'it' ? 'en' : 'it'; applyLang(); };
+applyLang();
+
 const PLATFORMS = ['web-app','mobile-app','desktop-app','saas','cli','api-backend','browser-extension','ai-agent','mcp-plugin','embedded-wearable'];
 const DOMAINS = ['audio-app','midi-app','media-creative','ecommerce-marketplace','fintech-finance','healthtech-wellness','social-messaging','edtech-learning','booking-services','game-interactive','enterprise-productivity','data-automation','iot-hardware','real-estate-logistics','legal-gov-hr','web3-crypto'];
 const ADDONS = ['ui-design-addon','monetization-growth-addon','security-compliance-addon','testing-qa-addon','i18n-accessibility-addon','devops-deploy-addon','market-gtm-addon','ceo-economics-retention-addon'];
@@ -281,93 +353,94 @@ function showToast(msg) {
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => t.style.display = 'none', 2600);
 }
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function switchTab(id, el) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
   el.classList.add('active');
 }
-
-function renderTogglePills(containerId, items, setObj, cls = 'sel') {
-  const el = document.getElementById(containerId);
-  el.innerHTML = items.map(item =>
-    `<span class="pill ${setObj.has(item) ? cls : ''}" onclick="toggleSet('${containerId}','${item}','${cls}')">${item}</span>`
+function renderTogglePills(cid, items, setObj, cls = 'sel') {
+  document.getElementById(cid).innerHTML = items.map(item =>
+    `<span class="pill ${setObj.has(item) ? cls : ''}" onclick="toggleSet('${cid}','${item}','${cls}')">${item}</span>`
   ).join('');
 }
-
 window.toggleSet = (cid, item, cls) => {
   const map = { pPills: selPlatforms, dPills: selDomains, aPills: selAddons };
   const s = map[cid];
   if (s.has(item)) s.delete(item); else s.add(item);
-  const lists = { pPills: PLATFORMS, dPills: DOMAINS, aPills: ADDONS };
-  renderTogglePills(cid, lists[cid], s, cls);
+  renderAllPills();
 };
-
 function renderProviders() {
-  const el = document.getElementById('provPills');
-  el.innerHTML = PROVIDERS.map(p =>
+  document.getElementById('provPills').innerHTML = PROVIDERS.map(p =>
     `<span class="pill ${selProvider === p ? 'sel-amber' : ''}" onclick="pickProv('${p}')">provider: ${p}</span>`
   ).join('');
 }
 window.pickProv = (p) => { selProvider = p; renderProviders(); };
+function renderAllPills() {
+  renderTogglePills('pPills', PLATFORMS, selPlatforms);
+  renderTogglePills('dPills', DOMAINS, selDomains);
+  renderTogglePills('aPills', ADDONS, selAddons);
+  renderProviders();
+}
+renderAllPills();
 
-renderTogglePills('pPills', PLATFORMS, selPlatforms);
-renderTogglePills('dPills', DOMAINS, selDomains);
-renderTogglePills('aPills', ADDONS, selAddons);
-renderProviders();
+window.applyPreset = (key) => {
+  selPlatforms.clear(); selDomains.clear(); selAddons.clear();
+  if (key === 'saas') { selPlatforms.add('web-app'); selPlatforms.add('saas'); selAddons.add('ui-design-addon'); selAddons.add('monetization-growth-addon'); selAddons.add('security-compliance-addon'); }
+  if (key === 'mobile') { selPlatforms.add('mobile-app'); selAddons.add('ui-design-addon'); selAddons.add('i18n-accessibility-addon'); }
+  if (key === 'audio') { selPlatforms.add('web-app'); selDomains.add('audio-app'); selDomains.add('midi-app'); selAddons.add('ui-design-addon'); }
+  if (key === 'agent') { selPlatforms.add('ai-agent'); selPlatforms.add('mcp-plugin'); selAddons.add('security-compliance-addon'); selAddons.add('testing-qa-addon'); }
+  if (key === 'ecom') { selPlatforms.add('web-app'); selDomains.add('ecommerce-marketplace'); selAddons.add('ui-design-addon'); selAddons.add('monetization-growth-addon'); }
+  renderAllPills();
+  showToast(`Preset "${key}" applied!`);
+};
 
 function copyText(text) {
-  navigator.clipboard?.writeText(text).then(() => showToast('Copiato negli appunti!')).catch(() => showToast('Copia manuale richiesta'));
+  navigator.clipboard?.writeText(text).then(() => showToast(lang === 'it' ? 'Copiato negli appunti!' : 'Copied to clipboard!')).catch(() => showToast('Copy manually'));
 }
-
 function sendOrCopy(text) {
   if (canMessage) {
     rpcId += 1;
-    window.parent.postMessage({
-      jsonrpc: '2.0',
-      id: rpcId,
-      method: 'ui/message',
-      params: { role: 'user', content: [{ type: 'text', text }] }
-    }, '*');
-    showToast('Inviato nella chat del progetto!');
+    window.parent.postMessage({ jsonrpc: '2.0', id: rpcId, method: 'ui/message', params: { role: 'user', content: [{ type: 'text', text }] } }, '*');
+    showToast(lang === 'it' ? 'Inviato nella chat!' : 'Sent to chat!');
   } else {
     copyText(text);
-    showToast('Vista Globale: comando copiato! Incollalo in una chat.');
   }
 }
 
 window.launchInterview = (withProto) => {
   const idea = document.getElementById('ideaInput').value.trim();
   const mods = [...selPlatforms, ...selDomains, ...selAddons];
-  if (!mods.length) { showToast('Seleziona almeno una Piattaforma o Dominio.'); return; }
-  let msg = `Usa Prompt Architect per progettare il prompt completo di una nuova app`;
+  if (!mods.length) { showToast('Select at least 1 module.'); return; }
+  let msg = `Use Prompt Architect to design the complete prompt for a new app`;
   if (idea) msg += `: "${idea}"`;
-  msg += `.\nModuli 3-Assi selezionati: ${mods.join(' + ')}.\nProvider target: ${selProvider}.`;
-  if (withProto) msg += `\nIncludi nella fase grafica anche un prototipo interattivo HTML/SVG con 3 palette cliccabili (custom-ui-designer).`;
+  msg += `.\nSelected 3-Axis modules: ${mods.join(' + ')}.\nTarget provider: ${selProvider}.`;
+  if (withProto) msg += `\nInclude a live interactive HTML/SVG graphic prototype with 3 clickable palettes (custom-ui-designer).`;
+  msg += `\nOffer Project Kit export (PROMPT.md, SPEC.md, TASKS.md) at the end.`;
   sendOrCopy(msg);
 };
-
+window.launchExistingProject = () => {
+  const idea = document.getElementById('ideaInput').value.trim();
+  const extra = idea ? ` focused on: "${idea}"` : '';
+  sendOrCopy(`Use Prompt Architect to analyze the current workspace codebase (package.json, architecture, existing files) and guide me through creating a complete prompt + TASKS.md for a new feature or refactor${extra}.`);
+};
 window.launchMarketPlan = () => {
   const idea = document.getElementById('ideaInput').value.trim();
   const mods = [...selPlatforms, ...selDomains];
-  const subject = idea || (mods.length ? `un'app (${mods.join(' + ')})` : 'una nuova app commerciale');
-  sendOrCopy(`Usa il subagent market-strategist con ricerca web live per analizzare ${subject}: confronta le app già esistenti, indica 🔴 settori saturi, 🟡 margini di miglioramento, 🟢 nicchie vergini, Unit Economics, Piano Commerciale/Marketing/Vendita e CEO Go/No-Go Verdict.`);
+  const subject = idea || (mods.length ? `an app (${mods.join(' + ')})` : 'a new commercial app');
+  sendOrCopy(`Use the market-strategist subagent with live web search to analyze ${subject}: compare existing apps, map 🔴 saturated sectors, 🟡 improvement margins, 🟢 virgin niches, Unit Economics, Marketing/Sales plan, and CEO Go/No-Go Verdict.`);
 };
-
 window.toggleAuditBox = () => {
   const box = document.getElementById('auditBox');
   box.style.display = box.style.display === 'none' ? 'block' : 'none';
 };
-
 window.launchAudit = () => {
   const draft = document.getElementById('auditInput').value.trim();
-  if (!draft) { showToast('Incolla prima una bozza di prompt.'); return; }
-  sendOrCopy(`Fai l'audit completo (0-100, 🔴/🟡/🟢) di questo prompt usando prompt-auditor:\n\n${draft}`);
+  if (!draft) { showToast('Paste a draft prompt first.'); return; }
+  sendOrCopy(`Run a full 3-tier audit (0-100, 🔴/🟡/🟢) on this prompt using prompt-auditor:\n\n${draft}`);
 };
 
 function renderList(elId, items, emptyMsg) {
@@ -376,16 +449,12 @@ function renderList(elId, items, emptyMsg) {
   el.className = '';
   el.innerHTML = '<ul>' + items.map(x => `<li>${escapeHtml(x)}</li>`).join('') + '</ul>';
 }
-
 function renderState(data) {
   if (!data) return;
-  if (data.license && data.license.licensed === false) {
-    document.getElementById('licenseBanner').style.display = 'block';
-  } else if (data.license && data.license.licensed === true) {
-    document.getElementById('licenseBanner').style.display = 'none';
-  }
+  if (data.license && data.license.licensed === false) document.getElementById('licenseBanner').style.display = 'block';
+  else if (data.license && data.license.licensed === true) document.getElementById('licenseBanner').style.display = 'none';
   const s = data.session || {};
-  document.getElementById('projTitle').textContent = s.title || 'Nessuna sessione attiva';
+  document.getElementById('projTitle').textContent = s.title || 'No active session';
   const score = Math.max(0, Math.min(100, Number(s.score) || 0));
   document.getElementById('scoreVal').textContent = score + '%';
   document.getElementById('scoreBar').style.width = score + '%';
@@ -393,11 +462,10 @@ function renderState(data) {
   document.getElementById('paletteRow').innerHTML = (Array.isArray(s.palette) ? s.palette : []).map(hex =>
     `<span class="swatch"><span class="swatch-dot" style="background:${escapeHtml(hex)}"></span>${escapeHtml(hex)}</span>`
   ).join('');
-  renderList('listMissing', s.missing, 'Nessun elemento bloccante.');
-  renderList('listGaps', s.gaps, 'Nessun gap segnalato.');
-  renderList('listEnrich', s.enrichments, 'Nessun arricchimento opzionale.');
-  renderList('listDecided', s.decided, 'Nessuna decisione registrata ancora.');
-
+  renderList('listMissing', s.missing, '—');
+  renderList('listGaps', s.gaps, '—');
+  renderList('listEnrich', s.enrichments, '—');
+  renderList('listDecided', s.decided, '—');
   if (s.prompt) {
     currentPrompt = s.prompt;
     document.getElementById('promptCard').style.display = 'block';
@@ -405,13 +473,11 @@ function renderState(data) {
   } else {
     document.getElementById('promptCard').style.display = 'none';
   }
-
   const hist = Array.isArray(data.history) ? data.history : [];
   document.getElementById('histCount').textContent = hist.length;
   const hl = document.getElementById('historyList');
-  if (!hist.length) {
-    hl.className = 'empty'; hl.textContent = 'Nessun prompt salvato nello storico.';
-  } else {
+  if (!hist.length) { hl.className = 'empty'; hl.textContent = 'No saved prompts yet.'; }
+  else {
     hl.className = '';
     window.__histData = hist;
     hl.innerHTML = hist.map((h, i) => `
@@ -419,8 +485,8 @@ function renderState(data) {
         <div class="hist-top">
           <div class="hist-title">${escapeHtml(h.title || h.id)}</div>
           <div style="display:flex;gap:5px">
-            <button class="btn sm" onclick="copyHist(${i})">Copia</button>
-            <button class="btn sm" onclick="reuseHist(${i})">Riusa</button>
+            <button class="btn sm" onclick="copyHist(${i})">Copy</button>
+            <button class="btn sm" onclick="reuseHist(${i})">Reuse</button>
           </div>
         </div>
         <div class="hist-meta">${escapeHtml(h.app_type || '')} · ${escapeHtml(h.provider || '')} · ${escapeHtml((h.created_at || '').slice(0, 10))}</div>
@@ -428,61 +494,47 @@ function renderState(data) {
     `).join('');
   }
 }
-
 window.copyHist = (i) => { const h = (window.__histData || [])[i]; if (h?.prompt) copyText(h.prompt); };
 window.reuseHist = (i) => {
   const h = (window.__histData || [])[i];
-  if (h) sendOrCopy(`Riprendi e aggiorna con Prompt Architect il prompt salvato "${h.title}" (ID: ${h.id}).`);
+  if (h) sendOrCopy(`Resume and update with Prompt Architect the saved prompt "${h.title}" (ID: ${h.id}).`);
 };
-
 window.activateLicense = () => {
   const key = document.getElementById('licenseKeyInput').value.trim();
-  if (!key) { showToast('Inserisci una chiave IMV-...'); return; }
-  rpcId += 1;
-  window.__licRpcId = rpcId;
-  window.parent.postMessage({
-    jsonrpc: '2.0',
-    id: rpcId,
-    method: 'tools/call',
-    params: { name: 'activate_license', arguments: { key } }
-  }, '*');
+  if (!key) { showToast('Enter an IMV-... key'); return; }
+  rpcId += 1; window.__licRpcId = rpcId;
+  window.parent.postMessage({ jsonrpc: '2.0', id: rpcId, method: 'tools/call', params: { name: 'activate_license', arguments: { key } } }, '*');
 };
 
-// MCP App SEP-1865 lifecycle bridge
-window.addEventListener('message', (ev) => {
-  const msg = ev.data;
-  if (!msg || typeof msg !== 'object') return;
-  if (msg.id === 1 && msg.result) {
-    canMessage = Boolean(msg.result.hostCapabilities?.message);
-    const b = document.getElementById('modeBadge');
-    b.textContent = canMessage ? 'IN CHAT' : 'GLOBAL';
-    b.classList.toggle('live', canMessage);
-    window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*');
-  } else if (msg.id && msg.id === window.__licRpcId && msg.result) {
-    const res = msg.result.structuredContent || {};
-    if (res.ok) {
-      document.getElementById('licenseBanner').style.display = 'none';
-      showToast('Beta Key attivata!');
-    } else {
-      showToast(res.error || 'Chiave non valida');
+// Standalone Web UI mode (--web-port)
+if (window.parent === window) {
+  document.getElementById('modeBadge').textContent = 'WEB UI';
+  fetch('/api/state').then(r => r.json()).then(renderState).catch(() => {});
+} else {
+  window.addEventListener('message', (ev) => {
+    const msg = ev.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.id === 1 && msg.result) {
+      canMessage = Boolean(msg.result.hostCapabilities?.message);
+      const b = document.getElementById('modeBadge');
+      b.textContent = canMessage ? 'IN CHAT' : 'GLOBAL';
+      b.classList.toggle('live', canMessage);
+      window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*');
+    } else if (msg.id && msg.id === window.__licRpcId && msg.result) {
+      const res = msg.result.structuredContent || {};
+      if (res.ok) { document.getElementById('licenseBanner').style.display = 'none'; showToast('Beta Key activated!'); }
+      else showToast(res.error || 'Invalid key');
+    } else if (msg.method === 'ui/notifications/tool-result') {
+      renderState(msg.params?.structuredContent);
+    } else if (msg.id != null && msg.method === 'ping') {
+      window.parent.postMessage({ jsonrpc: '2.0', id: msg.id, result: {} }, '*');
     }
-  } else if (msg.method === 'ui/notifications/tool-result') {
-    renderState(msg.params?.structuredContent);
-  } else if (msg.id != null && msg.method === 'ping') {
-    window.parent.postMessage({ jsonrpc: '2.0', id: msg.id, result: {} }, '*');
-  }
-});
-
-window.parent.postMessage({
-  jsonrpc: '2.0',
-  id: 1,
-  method: 'ui/initialize',
-  params: {
-    appInfo: { name: 'prompt-architect-studio', version: '2.4.0' },
-    appCapabilities: {},
-    protocolVersion: '2026-01-26'
-  }
-}, '*');
+  });
+  window.parent.postMessage({
+    jsonrpc: '2.0', id: 1, method: 'ui/initialize',
+    params: { appInfo: { name: 'prompt-architect-studio', version: '3.1.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' }
+  }, '*');
+}
 </script>
 </body>
 </html>

@@ -41,6 +41,10 @@ def cmd_save(args: argparse.Namespace) -> int:
     if args.spec_file:
         spec_text = Path(args.spec_file).read_text(encoding="utf-8")
 
+    tasks_text = ""
+    if args.tasks_file:
+        tasks_text = Path(args.tasks_file).read_text(encoding="utf-8")
+
     now = datetime.now(timezone.utc)
     ts = now.strftime("%Y%m%d-%H%M%S")
     entry_id = f"{ts}_{slugify(args.title)}"
@@ -53,6 +57,7 @@ def cmd_save(args: argparse.Namespace) -> int:
         "tags": [t.strip() for t in (args.tags or "").split(",") if t.strip()],
         "prompt": prompt_text,
         "spec": spec_text,
+        "tasks": tasks_text,
     }
     out_file = store / f"{entry_id}.json"
     out_file.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -134,6 +139,12 @@ def cmd_export(args: argparse.Namespace) -> int:
         spec_path.write_text(spec_content, encoding="utf-8")
         exported.append(str(spec_path))
 
+    tasks_content = data.get("tasks", "").strip()
+    if tasks_content:
+        tasks_path = out_dir / "TASKS.md"
+        tasks_path.write_text(tasks_content, encoding="utf-8")
+        exported.append(str(tasks_path))
+
     print(json.dumps({"exported": exported, "id": args.id}, ensure_ascii=False))
     return 0
 
@@ -155,6 +166,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_save.add_argument("--prompt-file", help="Path to file containing the prompt")
     p_save.add_argument("--prompt-text", help="Inline prompt text (or pipe via stdin)")
     p_save.add_argument("--spec-file", help="Optional path to SPEC.md")
+    p_save.add_argument("--tasks-file", help="Optional path to TASKS.md (Project Kit)")
     p_save.set_defaults(func=cmd_save)
 
     p_list = sub.add_parser("list", help="List saved prompts.")

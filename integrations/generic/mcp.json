@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "prompt-architect": {
+      "command": "node",
+      "args": [
+        "/Users/YOUR_USER/.gemini/config/plugins/prompt-architect/mcp-server/server.mjs",
+        "--web-port=4174"
+      ]
+    }
+  }
+}
