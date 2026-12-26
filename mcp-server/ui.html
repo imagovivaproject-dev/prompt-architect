@@ -148,7 +148,8 @@
         <div class="sub">v3.2 · 3 Axes · 34 Modules</div>
       </div>
     </div>
-    <div class="hdr-right">
+      <div class="hdr-right">
+      <button class="lang-btn" title="Refresh" onclick="refreshFromServer()">🔄</button>
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">IT/EN</button>
       <span class="mode-pill" id="modeBadge">GLOBAL</span>
     </div>
@@ -167,7 +168,7 @@
 
   <div class="tabs">
     <button class="tab active" onclick="switchTab('builder', this)" data-i18n="tabCreate">✨ Create</button>
-    <button class="tab" onclick="switchTab('studio', this)" data-i18n="tabAudit">📊 Audit</button>
+    <button class="tab" onclick="switchTab('studio', this)"><span data-i18n="tabAudit">📊 Audit</span><span id="auditBadge"></span></button>
     <button class="tab" onclick="switchTab('history', this)"><span data-i18n="tabHist">📚 History</span> (<span id="histCount">0</span>)</button>
     <button class="tab" onclick="switchTab('info', this)">ℹ️ Info</button>
   </div>
@@ -370,6 +371,7 @@ function switchTab(id, el) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
   el.classList.add('active');
+  if (id === 'studio' || id === 'history') refreshFromServer();
 }
 function renderTogglePills(cid, items, setObj, cls = 'sel') {
   document.getElementById(cid).innerHTML = items.map(item =>
@@ -467,6 +469,7 @@ function renderState(data) {
   const score = Math.max(0, Math.min(100, Number(s.score) || 0));
   document.getElementById('scoreVal').textContent = score + '%';
   document.getElementById('scoreBar').style.width = score + '%';
+  document.getElementById('auditBadge').textContent = score > 0 ? ` (${score}%)` : '';
   document.getElementById('modPills').innerHTML = (Array.isArray(s.modules) ? s.modules : []).map(m => `<span class="pill">${escapeHtml(m)}</span>`).join('');
   document.getElementById('paletteRow').innerHTML = (Array.isArray(s.palette) ? s.palette : []).map(hex =>
     `<span class="swatch"><span class="swatch-dot" style="background:${escapeHtml(hex)}"></span>${escapeHtml(hex)}</span>`
@@ -515,10 +518,26 @@ window.activateLicense = () => {
   window.parent.postMessage({ jsonrpc: '2.0', id: rpcId, method: 'tools/call', params: { name: 'activate_license', arguments: { key } } }, '*');
 };
 
+window.refreshFromServer = () => {
+  if (window.parent === window) {
+    fetch('/api/state').then(r => r.json()).then(renderState).catch(() => {});
+  } else {
+    rpcId += 1;
+    window.__syncRpcId = rpcId;
+    window.parent.postMessage({
+      jsonrpc: '2.0',
+      id: rpcId,
+      method: 'tools/call',
+      params: { name: 'open_studio', arguments: {} }
+    }, '*');
+  }
+};
+
 // Standalone Web UI mode (--web-port)
 if (window.parent === window) {
   document.getElementById('modeBadge').textContent = 'WEB UI';
-  fetch('/api/state').then(r => r.json()).then(renderState).catch(() => {});
+  refreshFromServer();
+  setInterval(refreshFromServer, 3000);
 } else {
   window.addEventListener('message', (ev) => {
     const msg = ev.data;
@@ -529,6 +548,10 @@ if (window.parent === window) {
       b.textContent = canMessage ? 'IN CHAT' : 'GLOBAL';
       b.classList.toggle('live', canMessage);
       window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*');
+      refreshFromServer();
+      setInterval(refreshFromServer, 3000);
+    } else if (msg.id && msg.id === window.__syncRpcId && msg.result) {
+      renderState(msg.result.structuredContent);
     } else if (msg.id && msg.id === window.__licRpcId && msg.result) {
       const res = msg.result.structuredContent || {};
       if (res.ok) { document.getElementById('licenseBanner').style.display = 'none'; showToast('Beta Key activated!'); }
