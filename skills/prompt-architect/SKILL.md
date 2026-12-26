@@ -18,8 +18,9 @@ Always communicate in the **same language as the user** (e.g., Italian if the us
    - 🔴 **Mancante / Critico (Must-have)**: Decisions that *must* be made before coding.
    - 🟡 **Potrebbe mancare (Gap & Edge Case)**: Easy-to-forget technical, UX, or compliance details.
    - 🟢 **Non necessario ma arricchisce (Nice-to-have)**: Optional features that elevate UX/DX/business value — always presented transparently so the user can include them in v1 or defer them to v2.
-3. **Low-friction interaction**: Use `ask_question` with recommended defaults (`(Recommended)`) in focused rounds of **2–4 questions at a time**.
-4. **3-Axis Composable Architecture (Hybrid Apps)**: Real-world apps combine a **Platform**, one or more **Commercial Domains**, and **Cross-Cutting Add-ons**. Always compose and merge the relevant checklists without asking duplicate questions.
+4. **Low-friction interaction**: Use `ask_question` with recommended defaults (`(Recommended)`) in focused rounds of **2–4 questions at a time**.
+5. **3-Axis Composable Architecture (Hybrid Apps)**: Real-world apps combine a **Platform**, one or more **Commercial Domains**, and **Cross-Cutting Add-ons**. Always compose and merge the relevant checklists without asking duplicate questions.
+6. **Side-Pane Focus & ThreadPin Isolation**: During a Prompt Architect session, keep **Prompt Architect Studio** (`open_studio`) as the active right-side pane — do NOT call ThreadPin's `open_board` unless the user explicitly asks to open or save to ThreadPin. Whenever ThreadPin logs a post-it (`add_postit`) during a Prompt Architect session, always set `topicTag` to the **specific app name being designed** (e.g., `"MacPerm"`, `"StageFlow"`, `"Scaler-Alt"`), never a generic `"prompt-architect"` or shared workspace bucket.
 
 ---
 
