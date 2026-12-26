@@ -425,7 +425,14 @@ function sendOrCopy(text) {
 window.launchInterview = (withProto) => {
   const idea = document.getElementById('ideaInput').value.trim();
   const mods = [...selPlatforms, ...selDomains, ...selAddons];
-  if (!mods.length) { showToast('Select at least 1 module.'); return; }
+  if (!idea) {
+    let m = lang === 'it'
+      ? 'Usa Prompt Architect: avvia una nuova sessione e chiedimi subito cosa voglio creare.'
+      : 'Use Prompt Architect: start a new session and immediately ask me what I want to build.';
+    if (withProto) m += lang === 'it' ? ' Includi poi un prototipo grafico live.' : ' Then include a live graphic prototype.';
+    sendOrCopy(m);
+    return;
+  }
   let msg = `Use Prompt Architect to design the complete prompt for a new app`;
   if (idea) msg += `: "${idea}"`;
   msg += `.\nSelected 3-Axis modules: ${mods.join(' + ')}.\nTarget provider: ${selProvider}.`;
