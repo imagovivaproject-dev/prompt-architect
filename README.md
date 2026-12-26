@@ -28,11 +28,18 @@
 ### Step 1 — Get your Free Beta Key
 Visit **[postits.imagoviva.dev](https://postits.imagoviva.dev)**, enter your email, and copy your personal Beta Key (`IMV-...`).
 
-### Step 2 — One-Line Install (macOS / Linux)
+### Step 2 — One-Line Install
+**macOS / Linux:**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/imagovivaproject-dev/prompt-architect/main/install.sh | bash
 ```
-The installer downloads Prompt Architect to `~/.gemini/config/plugins/prompt-architect/` and prompts for your Beta Key (`IMV-...`).
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/imagovivaproject-dev/prompt-architect/main/install.ps1 | iex
+```
+The installer downloads Prompt Architect to `~/.gemini/config/plugins/prompt-architect/`, auto-configures detected AI clients, and prompts for your Beta Key (`IMV-...`).
+
+> 🧪 **Beta Testers**: follow our 10-minute [BETA_TESTING.md](BETA_TESTING.md) guide!
 
 ### Step 3 — Open in your AI Client
 - **Google Antigravity**: Restart (`Cmd + Q`), open any project, click **`+`** in the right side pane → **Prompt Architect**.
