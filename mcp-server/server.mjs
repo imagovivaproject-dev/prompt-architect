@@ -141,10 +141,6 @@ function readHistory() {
   }
 }
 
-const INLINE_META = {
-  ui: { resourceUri: APP_URI },
-};
-
 const PANE_META = {
   ui: { resourceUri: APP_URI },
   "com.google.antigravity/ui": {
@@ -159,7 +155,7 @@ const TOOLS = [
   {
     name: "open_studio",
     description:
-      "Open or refresh the interactive Prompt Architect Studio side pane showing the live 3-tier audit (missing, gaps, enrichments), completeness score, 24-module catalog, and saved prompt history.",
+      "Open or refresh the interactive Prompt Architect Studio side pane showing the live 3-tier audit (missing, gaps, enrichments), completeness score, 34-module catalog, and saved prompt history.",
     inputSchema: {
       type: "object",
       properties: {},
@@ -169,7 +165,7 @@ const TOOLS = [
   {
     name: "update_session",
     description:
-      "Update the active Prompt Architect Studio session shown in the side pane with the current project title, loaded 3-Axis modules, completeness score (0-100), palette HEX codes, and 3-tier audit lists.",
+      "Silently update the active Prompt Architect Studio session state on disk (no inline UI). Call open_studio afterwards to refresh the side pane.",
     inputSchema: {
       type: "object",
       properties: {
@@ -184,7 +180,6 @@ const TOOLS = [
         prompt: { type: "string" },
       },
     },
-    _meta: INLINE_META,
   },
   {
     name: "list_history",
@@ -217,7 +212,7 @@ async function handleRequest(req) {
       result: {
         protocolVersion: params?.protocolVersion || "2024-11-05",
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: "prompt-architect-studio", version: "3.3.2" },
+        serverInfo: { name: "prompt-architect-studio", version: "3.3.4" },
       },
     });
   }
