@@ -11,11 +11,11 @@ Always respond in the **same language as the user** (e.g., Italian if the user w
 
 ## Output Structure
 
-1. **Reality Check Rapido (4 Risposte Obbligatorie)**:
-   - **Esiste già un'app uguale?** (Yes/No/Partial + top 1–3 exact matches and their market share / adoption tier).
-   - **Pregi & Difetti reali** (synthesized from verified user reviews on reliable sites).
-   - **È vendibile?** (`GO` / `PIVOT` / `NARROW NICHE` verdict + 1-line rationale + **Rischio #1** + **7-Day Cheap Validation Test**).
-   - **Quale forma conviene realizzare?** (Recommended platform/format: Web, Mobile, Desktop, Browser Extension, Plugin/MCP, CLI + best monetization model & winning angle).
+1. **Reality Check Rapido (Linguaggio Chiaro — ZERO sigle come GO / PIVOT / NARROW NICHE)**:
+   - **Esiste già un'app uguale?** (Spiega chiaramente la situazione + top 3–5 competitor reali con prezzi e adozione/quote).
+   - **Pregi & Difetti reali** (sintetizzati da recensioni verificate su siti affidabili).
+   - **È vendibile?** (Spiega in linguaggio semplice e diretto com'è messo il mercato, qual è il **Rischio #1** e perché conviene o non conviene competere, più un test economico in 7 giorni).
+   - **La Direzione Vincente & Le Regole d'Oro**: detta con chiarezza il formato/piattaforma migliore (Web, Mobile, Desktop, Plugin, ecc.), il modello di prezzo vincente, **cosa costruire** e **cosa evitare/tagliare** per battere i competitor.
 2. **Analisi Competitor Reali (da ricerca web)**:
    - Table of 3–5 real existing apps: Name, Pricing, Strengths, and **Top Recurring User Complaints** (real pain points).
 3. **Mappa di Opportunità (3 Fasce)**:
