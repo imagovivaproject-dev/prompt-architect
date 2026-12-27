@@ -36,7 +36,10 @@ Whenever the user proposes a new app idea (unless they explicitly ask to skip ma
    - **Pregi & Difetti reali** (from verified user reviews for each main competitor)
    - **Situazione di mercato & Vendibilità** (plain-language explanation of whether it can sell, what the #1 risk is, and where the real opportunity lies)
    - **La Direzione Vincente & Le Regole d'Oro** (proactively prescribe the exact winning format/platform, commercial model, what to build, and what bloat to cut!)
-4. **Proactive Leadership — Drive Forward Immediately**: Do NOT stall passively asking *"confermami da dove vuoi partire"*. Update the side pane (`update_session` + `open_studio`) with the winning direction already loaded, and **immediately kick off Round 1 of app creation** based on your prescribed winning direction (still letting the user override or adjust if they want).
+4. **Post-Analysis Choice (Deepen vs Proceed)**: After printing the Market Reality Check and **La Direzione Vincente & Le Regole d'Oro**, update the side pane (`update_session` + `open_studio`) and ask the user clearly via `ask_question`:
+   - **(Recommended) Va bene questa sintesi — procediamo a progettare il prompt sull'angolo vincente**
+   - **Approfondisci ulteriormente l'analisi di mercato** (più competitor, prezzi, recensioni o strategia marketing/vendita)
+   - **Cambia direzione / formato** (dimmi tu cosa modificare)
 
 ### Phase 1 — 3-Axis Classification, Module Loading & History Check
 1. If the user asks to view saved prompts or reuse an old one, run:
@@ -61,7 +64,7 @@ Whenever the user proposes a new app idea (unless they explicitly ask to skip ma
 
    If the user asks for market/competitor analysis, saturated vs virgin niches, or a commercial/marketing/CEO plan, invoke the **`market-strategist`** subagent (which uses `search_web` for live data) before finalizing the prompt.
 
-   Merge the loaded checklists mentally into a single deduplicated list of 🔴/🟡/🟢 items. Tell the user in 1 line which modules were loaded (e.g. `web-app + midi-app + audio-app + ui-design-addon`).
+   Merge the loaded checklists silently in the background into a single deduplicated list of 🔴/🟡/🟢 items. **NEVER print internal module filenames or technical jargon in chat** (do NOT write lines like `📦 Moduli 3-Axis caricati: desktop-app + audio-app + ui-design-addon`).
 
 ### Phase 2 — Guided Discovery Rounds
 Conduct short, structured rounds using `ask_question` (2–4 questions per round):
