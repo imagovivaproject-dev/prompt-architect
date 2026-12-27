@@ -352,7 +352,7 @@ const selPlatforms = new Set(['web-app']);
 const selDomains = new Set();
 const selAddons = new Set(['ui-design-addon']);
 let selProvider = 'universal';
-let canMessage = false;
+let canMessage = null;
 let rpcId = 10;
 let currentPrompt = '';
 
@@ -410,11 +410,33 @@ window.applyPreset = (key) => {
 };
 
 function copyText(text) {
-  navigator.clipboard?.writeText(text).then(() => showToast(lang === 'it' ? 'Copiato negli appunti!' : 'Copied to clipboard!')).catch(() => showToast('Copy manually'));
+  const okMsg = lang === 'it' ? 'Copiato negli appunti! Incollalo in chat.' : 'Copied to clipboard! Paste in chat.';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+function fallbackCopy(text, okMsg) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? okMsg : (lang === 'it' ? 'Apri dal "+" del progetto per inviare in chat' : 'Open from project "+" pane to send to chat'));
+  } catch {
+    showToast(lang === 'it' ? 'Apri dal "+" del progetto per inviare in chat' : 'Open from project "+" pane to send to chat');
+  }
 }
 function sendOrCopy(text) {
-  if (canMessage) {
+  if (window.parent !== window && canMessage !== false) {
     rpcId += 1;
+    window.__lastMsgRpc = { id: rpcId, text };
     window.parent.postMessage({ jsonrpc: '2.0', id: rpcId, method: 'ui/message', params: { role: 'user', content: [{ type: 'text', text }] } }, '*');
     showToast(lang === 'it' ? 'Inviato nella chat!' : 'Sent to chat!');
   } else {
@@ -557,6 +579,9 @@ if (window.parent === window) {
       window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*');
       refreshFromServer();
       setInterval(refreshFromServer, 3000);
+    } else if (msg.id && window.__lastMsgRpc && msg.id === window.__lastMsgRpc.id && msg.error) {
+      canMessage = false;
+      copyText(window.__lastMsgRpc.text);
     } else if (msg.id && msg.id === window.__syncRpcId && msg.result) {
       renderState(msg.result.structuredContent);
     } else if (msg.id && msg.id === window.__licRpcId && msg.result) {
