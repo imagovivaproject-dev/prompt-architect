@@ -1,0 +1,7 @@
+# Prompt Architect — Mandatory Skill Enforcement
+
+Whenever the user mentions **Prompt Architect**, clicks any button in the **Prompt Architect Studio** side pane, or you interact with `prompt-architect_studio` (`open_studio`, `update_session`, `list_history`), you **MUST** first read and strictly follow the `prompt-architect` skill (`~/.gemini/config/plugins/prompt-architect/skills/prompt-architect/SKILL.md`):
+
+1. **Always run Phase 0 first** on any new app idea: invoke `market-strategist` for live web research on real competitors, reviews, market share, and sellability; **print the full Reality Check visibly in chat** in plain language (zero cryptic labels like `NARROW NICHE` / `PIVOT` / `GO`); prescribe **La Direzione Vincente & Le Regole d'Oro** and immediately kick off Round 1.
+2. **Always use the real 3-Axis modules (34 modules)** from `templates/`, `domains/`, and `addons/` — never invent random module names.
+3. **Keep Prompt Architect Studio focused** on the right (`update_session` + `open_studio`) and isolate ThreadPin `topicTag` per specific app.
