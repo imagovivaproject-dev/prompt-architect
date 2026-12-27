@@ -449,9 +449,9 @@ window.launchInterview = (withProto) => {
   const mods = [...selPlatforms, ...selDomains, ...selAddons];
   if (!idea) {
     let m = lang === 'it'
-      ? 'Usa Prompt Architect: avvia una nuova sessione e chiedimi subito cosa voglio creare.'
-      : 'Use Prompt Architect: start a new session and immediately ask me what I want to build.';
-    if (withProto) m += lang === 'it' ? ' Includi poi un prototipo grafico live.' : ' Then include a live graphic prototype.';
+      ? 'Prompt Architect: cosa creiamo oggi?'
+      : 'Prompt Architect: what are we building today?';
+    if (withProto) m += lang === 'it' ? ' (con prototipo grafico live)' : ' (with live graphic prototype)';
     sendOrCopy(m);
     return;
   }
